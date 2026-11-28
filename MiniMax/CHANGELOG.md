@@ -1,5 +1,10 @@
 _Generated from the `main` branch of 'MiniMax'_
 
+## 2026-11-28 {#2026-11-28}
+
+- Enable new `config.mappings.search` in 'mini.basics' for `*` / `#` that do not move cursor and for better integrated `n` / `N`.
+- Remove custom `*` / `#` / `n` / `N` mappings in 'mini.map' as their purpose is covered by 'mini.basics' search mappings.
+
 ## 2026-11-16 {#2026-11-16}
 
 - Mention 'mini.nvim' mirrors on Tangled and Codeberg.
