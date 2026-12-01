@@ -297,6 +297,7 @@ local adjust_readmes = function()
   -- Main README
   local path = vim.fs.joinpath('mini.nvim/index.md')
   local lines = vim.fn.readfile(path)
+  repoint_assets(lines)
   replace_quote_alerts(lines)
   replace_help_links(lines)
   add_source_note(lines, 'mini.nvim')
