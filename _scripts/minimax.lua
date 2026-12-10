@@ -165,6 +165,8 @@ local make_config_diffs = function()
   make_one_config_diff('nvim-0.11', 'nvim-0.12', nvim_012_notes)
 
   make_one_config_diff('nvim-0.12', 'nvim-0.13')
+
+  make_one_config_diff('nvim-0.13', 'nvim-0.14')
 end
 
 local _, err_msg_config_diffs = pcall(make_config_diffs)

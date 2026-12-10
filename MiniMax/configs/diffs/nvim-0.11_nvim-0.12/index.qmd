@@ -27,12 +27,10 @@ Notes:
 <details><summary>Diff</summary>
 
 ```diffhunks
-@@ -1,4 +0,0 @@
+@@ -1 +1 @@
 --- WARNING: NEOVIM 0.11 IS NOT THE LATEST STABLE RELEASE.
---- IT MEANS THAT THERE IS A CHANCE SOME PLUGINS MIGHT DROP SUPPORTING IT.
---- IT IS HIGHLY RECOMMENDED TO UPDATE TO THE LATEST STABLE VERSION.
--
-@@ -49,15 +45,8 @@
++-- WARNING: NEOVIM 0.12 IS NOT THE LATEST STABLE RELEASE.
+@@ -49,15 +49,8 @@
 --- Bootstrap 'mini.nvim' manually in a way that it gets managed by 'mini.deps'
 --- Mirrors outside of Github are also available (replace URL with one of them):
 --- - https://tangled.org/nvim-mini.org/mini.nvim
@@ -56,14 +54,14 @@ Notes:
 +-- point is a `vim.pack.add()` function, which acts like a "smarter `:packadd`":
 +-- load plugin after making sure it is installed from source. The state of
 +-- installed plugins is recorded in the lockfile named 'nvim-pack-lock.json'.
-@@ -65,3 +54,3 @@
+@@ -65,3 +58,3 @@
 --- - `MiniDeps.add('...')` - use inside config to add a plugin
 --- - `:DepsUpdate` - update all plugins
 --- - `:DepsSnapSave` - save a snapshot of currently active plugins
 +-- - `vim.pack.add({ ... })` - use inside config to add one or more plugins.
 +-- - `:lua vim.pack.update()` - update all plugins; execute `:write` to confirm.
 +-- - `:lua vim.pack.del({ ... })` - delete specific plugins.
-@@ -70,4 +59,4 @@
+@@ -70,4 +63,4 @@
 --- - `:h MiniDeps-overview` - how to use it
 --- - `:h MiniDeps-commands` - all available commands
 --- - 'plugin/30_mini.lua' - more details about 'mini.nvim' in general
@@ -72,7 +70,7 @@ Notes:
 +-- - `:h vim.pack-lockfile` - lockfile info
 +-- - `:h vim.pack-events` - available events and plugin hooks examples
 +-- - `:h vim.pack.update()` - more details about confirmation step
-@@ -93,3 +82,46 @@
+@@ -93,3 +86,46 @@
 --- Some plugins and 'mini.nvim' modules only need setup during startup if Neovim
 --- is started like `nvim -- path/to/file`, otherwise delaying setup is fine
 -Config.now_if_args = vim.fn.argc(-1) > 0 and MiniDeps.now or MiniDeps.later
