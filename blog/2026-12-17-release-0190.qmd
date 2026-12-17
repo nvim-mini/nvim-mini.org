@@ -1,0 +1,57 @@
+---
+title: "Release 0.19.0"
+author: Evgeni Chasnovski
+date: 2026-12-17
+categories: [release]
+description: Improved statuscolumn, new main colorscheme, support for upstream multicursor, and more
+---
+
+Hello, Neovim users!
+
+Let's add things to celebrate during this holiday season with the release of 'mini.nvim' 0.19.0. Almost [half a year](2026-06-21-release-0180.qmd) (again) and 201 commits (also close to the amount in 0.18) after the previous release. The wait was a bit too much (again), but caused this time by doing more non-development work and depending on the Neovim upstream release.
+
+Here is a [full version changelog](/mini.nvim/CHANGELOG.html#v0.19.0) if you are curious.
+
+---
+
+There is one new module:
+
+- ['mini.statuscolumn'](/mini.nvim/readmes/mini-statuscolumn.md) - Fast statuscolumn with improved defaults and dimming inactive windows. This module was planned as early as `'statuscolumn'` was introduced (Neovim 0.9 in April 2023), but the option's original behavior was a bit rough (mostly due to various internal optimizations). So after Neovim 0.11 made some relevant improvements, after trying to find a right features+maintenance balance, and after daily driving what will be the out-of-the-box statuscolumn, the new module is here. You can read more in [its release post](2026-08-27-announce-mini-statuscolumn.qmd).
+
+---
+
+Notable changes include:
+
+- The `minischeme` color scheme is now based on 'mini.hues', instead of 'mini.base16'. I am daily driving it for about year and it still gives a "what a beautiful palette" feeling, as I've come to realize that I really love the yellow-on-blue combination in the UI. Hope you'll like it too.
+
+    The previous 'mini.base16' variant is now provided as `miniblue`.
+
+    This was a part of [five year anniversary celebration](2026-10-13-five-year-anniversary.qmd)
+
+- Closer integration with the new upstream Neovim>=0.13 [`multicursor`](https://neovim.io/doc/user/helptag.html?tag=multicursor):
+
+    - 'mini.bracketed' provides `multicursor` target with default `m` prefix to move between extra cursors. This was mostly needed because its `comment` target (with default `c` prefix) overrides the default keys for multicursor navigation. Plus the jumping behaves a bit more how intuitive to me in "follow mode" when it comes to preserving cursors.
+
+    - 'mini.basics' creates a `<C-c>` mapping to act as "Stop, clear, redraw", which includes clearing multicursor. This was mostly needed because its `config.mappings.windows` overrides default `<C-l>` which is updated to clear multicursor. Plus `<C-c>` feels like a better fit here acting as "cancel multicursor".
+
+    Since mid-August I was beta-testing [`CmdAtom` event](https://neovim.io/doc/user/helptag.html?tag=CmdAtom) and multicursor to ensure that whole 'mini.nvim' works with them. This proved to be rather time-consuming since it required investigating the source of the issue (plugin or upstream), creating minimal reproduction, and trying to find a solution. As it was a freshly released feature, it took a lot of effort. Yet we've gotten there, but at the cost of a bit delayed 'mini.nvim' release.
+
+- 'mini.basics':
+
+    - Adds `gY` and `gP` basic mappings to complement `gy` and `gp`, that copy and paste with system clipboard like `"+Y` and `"+P` respectively.
+
+    - Adds `config.mappings.search` to create improved versions of search keys: `*` and `#` don't move cursor when initiating search, `n` and `N` also open just enough folds.
+
+- The 'mini.diff' overlay lines now can wrap horizontally along with the buffer lines on Neovim>=0.13.
+
+Some non-development news include:
+
+- New off-GitHub mirrors, see [this post](2026-11-15-announce-mirrors.qmd).
+
+- New logos, which inherit the idea of previous pixel art design but go in the direction of vector rounded lines instead. The biggest improvement here is the more readable letter "M", which is kind of important for a project with "M" as the first letter.
+
+---
+
+Thank you all for using 'mini.nvim'! There are things already in the works for the next release and more ideas to make reality. Happy holidays!
+
+{{< bluesky-comments 3n4uqnkubrs2n >}}
