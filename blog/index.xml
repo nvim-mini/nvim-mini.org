@@ -10,7 +10,60 @@
 <atom:link href="https://nvim-mini.org/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Modular Independent Neovim Improvements</description>
 <generator>quarto-1.8.24</generator>
-<lastBuildDate>Sun, 15 Nov 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Release 0.19.0</title>
+  <dc:creator>Evgeni Chasnovski</dc:creator>
+  <link>https://nvim-mini.org/blog/2026-12-17-release-0190.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Hello, Neovim users!</p>
+<p>Let’s add things to celebrate during this holiday season with the release of ‘mini.nvim’ 0.19.0. Almost <a href="../blog/2026-06-21-release-0180.html">half a year</a> (again) and 201 commits (also close to the amount in 0.18) after the previous release. The wait was a bit too much (again), but caused this time by doing more non-development work and depending on the Neovim upstream release.</p>
+<p>Here is a <a href="../mini.nvim/CHANGELOG.html#v0.19.0">full version changelog</a> if you are curious.</p>
+<hr>
+<p>There is one new module:</p>
+<ul>
+<li><a href="../mini.nvim/readmes/mini-statuscolumn.html">‘mini.statuscolumn’</a> - Fast statuscolumn with improved defaults and dimming inactive windows. This module was planned as early as <code>'statuscolumn'</code> was introduced (Neovim 0.9 in April 2023), but the option’s original behavior was a bit rough (mostly due to various internal optimizations). So after Neovim 0.11 made some relevant improvements, after trying to find a right features+maintenance balance, and after daily driving what will be the out-of-the-box statuscolumn, the new module is here. You can read more in <a href="../blog/2026-08-27-announce-mini-statuscolumn.html">its release post</a>.</li>
+</ul>
+<hr>
+<p>Notable changes include:</p>
+<ul>
+<li><p>The <code>minischeme</code> color scheme is now based on ‘mini.hues’, instead of ‘mini.base16’. I am daily driving it for about year and it still gives a “what a beautiful palette” feeling, as I’ve come to realize that I really love the yellow-on-blue combination in the UI. Hope you’ll like it too.</p>
+<p>The previous ‘mini.base16’ variant is now provided as <code>miniblue</code>.</p>
+<p>This was a part of <a href="../blog/2026-10-13-five-year-anniversary.html">five year anniversary celebration</a></p></li>
+<li><p>Closer integration with the new upstream Neovim&gt;=0.13 <a href="https://neovim.io/doc/user/helptag.html?tag=multicursor"><code>multicursor</code></a>:</p>
+<ul>
+<li><p>‘mini.bracketed’ provides <code>multicursor</code> target with default <code>m</code> prefix to move between extra cursors. This was mostly needed because its <code>comment</code> target (with default <code>c</code> prefix) overrides the default keys for multicursor navigation. Plus the jumping behaves a bit more how intuitive to me in “follow mode” when it comes to preserving cursors.</p></li>
+<li><p>‘mini.basics’ creates a <code>&lt;C-c&gt;</code> mapping to act as “Stop, clear, redraw”, which includes clearing multicursor. This was mostly needed because its <code>config.mappings.windows</code> overrides default <code>&lt;C-l&gt;</code> which is updated to clear multicursor. Plus <code>&lt;C-c&gt;</code> feels like a better fit here acting as “cancel multicursor”.</p></li>
+</ul>
+<p>Since mid-August I was beta-testing <a href="https://neovim.io/doc/user/helptag.html?tag=CmdAtom"><code>CmdAtom</code> event</a> and multicursor to ensure that whole ‘mini.nvim’ works with them. This proved to be rather time-consuming since it required investigating the source of the issue (plugin or upstream), creating minimal reproduction, and trying to find a solution. As it was a freshly released feature, it took a lot of effort. Yet we’ve gotten there, but at the cost of a bit delayed ‘mini.nvim’ release.</p></li>
+<li><p>‘mini.basics’:</p>
+<ul>
+<li><p>Adds <code>gY</code> and <code>gP</code> basic mappings to complement <code>gy</code> and <code>gp</code>, that copy and paste with system clipboard like <code>"+Y</code> and <code>"+P</code> respectively.</p></li>
+<li><p>Adds <code>config.mappings.search</code> to create improved versions of search keys: <code>*</code> and <code>#</code> don’t move cursor when initiating search, <code>n</code> and <code>N</code> also open just enough folds.</p></li>
+</ul></li>
+<li><p>The ‘mini.diff’ overlay lines now can wrap horizontally along with the buffer lines on Neovim&gt;=0.13.</p></li>
+</ul>
+<p>Some non-development news include:</p>
+<ul>
+<li><p>New off-GitHub mirrors, see <a href="../blog/2026-11-15-announce-mirrors.html">this post</a>.</p></li>
+<li><p>New logos, which inherit the idea of previous pixel art design but go in the direction of vector rounded lines instead. The biggest improvement here is the more readable letter “M”, which is kind of important for a project with “M” as the first letter.</p></li>
+</ul>
+<hr>
+<p>Thank you all for using ‘mini.nvim’! There are things already in the works for the next release and more ideas to make reality. Happy holidays!</p>
+<!--  -->
+
+
+
+ ]]></description>
+  <category>release</category>
+  <guid>https://nvim-mini.org/blog/2026-12-17-release-0190.html</guid>
+  <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+</item>
 <item>
   <title>MINI now has Tangled and Codeberg mirrors</title>
   <dc:creator>Evgeni Chasnovski</dc:creator>
@@ -63,7 +116,7 @@ Note
 <hr>
 <p>Thank you for reading. If you are active on Tangled, Codeberg, or Bluesky, please leave a star for the new mirrors and follow the accounts. It helps to boost the developer morale more than I am willing to admit :)</p>
 <p>Hope the next post will be rather sooner than later.</p>
-    <bluesky-comments post="at://did:plc:wmjrxcr2zqv45ljcuoihq5ac/app.bsky.feed.post/3n2eb2afd222z" filter-config="{&quot;filterEmptyReplies&quot;:true,&quot;mutePatterns&quot;:[],&quot;muteUsers&quot;:[]}" profile="did:plc:wmjrxcr2zqv45ljcuoihq5ac" header="" n-show-init="10" n-show-more="10" n-show-depth="2"></bluesky-comments>
+    <bluesky-comments post="at://did:plc:wmjrxcr2zqv45ljcuoihq5ac/app.bsky.feed.post/3n2eb2afd222z" filter-config="{&quot;filterEmptyReplies&quot;:true,&quot;mutePatterns&quot;:[],&quot;muteUsers&quot;:[]}" n-show-more="10" profile="did:plc:wmjrxcr2zqv45ljcuoihq5ac" header="" n-show-depth="2" n-show-init="10"></bluesky-comments>
   
 
 
@@ -1001,62 +1054,6 @@ Note
   <category>reddit</category>
   <guid>https://nvim-mini.org/blog/2024-07-03-announce-mini-icons.html</guid>
   <pubDate>Wed, 03 Jul 2024 00:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>Release 0.13.0</title>
-  <dc:creator>Evgeni Chasnovski</dc:creator>
-  <link>https://nvim-mini.org/blog/2024-06-13-release-0130.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<p><em>Originally <a href="https://www.reddit.com/r/neovim/comments/1df0qzu/mininvim_release_0130_two_new_modules_visible/">posted on Reddit</a></em></p>
-<p>Hello, Neovim users!</p>
-<p>Today is the release day of <a href="https://github.com/nvim-mini/mini.nvim">mini.nvim</a> version 0.13.0. It includes two new quite feature-rich modules coming out of beta-testing, some breaking features for existing modules, and a few small updates for other modules.</p>
-<p>This release marks the crossing of curiously aligned milestones. The ‘mini.nvim’ project now has: - 40+ modules. - 4000+ GitHub stars (thank you all for your support ❤️). - 4000+ test cases.</p>
-<p>Here is a <a href="https://github.com/nvim-mini/mini.nvim/releases/tag/v0.13.0">full release description</a> if you are curious.</p>
-<hr>
-<p>Two new modules coming out of beta-testing:</p>
-<ul>
-<li><p><a href="https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-diff.md">mini.diff</a> - module to interactively visualize difference between buffer text and its reference. This is basically a ‘mini.nvim’ version of ‘lewis6991/gitsigns.nvim’, but with more general design towards reference text (not only from Git index) and a bit different way to show inline difference (called “overlay”).</p></li>
-<li><p><a href="https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-git.md">mini.git</a> - module for a tighter Git integration. Its primary goal is to track per buffer Git related data to be shown in statusline. However, it also includes two other big sets of features: <code>:Git</code> command for a more direct use of Git within current Neovim session and helper functions for a more interactive Git history exploration. It is <strong>not intended</strong> as ‘tpope/vim-fugitive’ or full featured Git client replacement.</p></li>
-</ul>
-<hr>
-<p>Two plugins got visible breaking updates:</p>
-<ul>
-<li>‘mini.comment’ now treats whitespace more coherently (updated during the preparation for its essentially <a href="https://echasnovski.com/blog/2024-04-05-neovim-now-has-builtin-commenting.html">upstreaming to core</a>):
-<ul>
-<li>Blank lines are ignored when deciding whether to comment or uncomment. In practice it means that region with commented and blank lines will be uncommented rather than commented.</li>
-<li>Whitespace in ‘commentstring’ is now treated more explicitly. With default config this is rarely noticeable, but might matter for people using <code>options.pad_comment_parts = false</code>.</li>
-</ul></li>
-<li>‘mini.statusline’ got several big updates:
-<ul>
-<li>The new ‘mini.diff’ and ‘mini.git’ modules now take precedence over ‘lewis6991/gitsigns.nvim’. Meaning the latter now is not required for ‘mini.statusline’ to show its full potential.</li>
-<li><code>section_diagnostics()</code> now does not depend on whether there is an LSP server attached to the buffer (which is more aligned with section’s purpose).</li>
-<li>There are two new sections added and immediately are now used in default active statusline content: <code>section_diff()</code> and <code>section_lsp()</code>. For users with default ‘mini.statusline’ config this mostly means that diff is shown with extra icon and there is an indicator for the number of attached LSP servers.</li>
-</ul></li>
-</ul>
-<hr>
-<p>Several plugins got small-ish but useful updates:</p>
-<ul>
-<li>‘mini.deps’ now highlights commit messages which indicate breaking change in a conventional commit style (which ‘mini.nvim’ itself now uses and I am very happy with it).</li>
-<li>‘mini.map’ got <code>gen_integration.diff()</code> integration to highlight hunks from ‘mini.diff’.</li>
-<li>‘mini.tabline’ got an option to format tab labels.</li>
-<li>And more…</li>
-</ul>
-<hr>
-<p>Thanks for reading and showing interest in ‘mini.nvim’ project!</p>
-<p>Hope to see you soon in the next module release (there are some <strong>really</strong> nice things planned)!</p>
-
-
-
- ]]></description>
-  <category>release</category>
-  <category>reddit</category>
-  <guid>https://nvim-mini.org/blog/2024-06-13-release-0130.html</guid>
-  <pubDate>Thu, 13 Jun 2024 00:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>
