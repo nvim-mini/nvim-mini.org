@@ -588,9 +588,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><code>MiniFilesCursorLine</code> - cursor line in explorer windows.</p></li>
 <li><p><code>MiniFilesDirectory</code> - text and icon representing directory.</p></li>
 <li><p><code>MiniFilesFile</code> - text representing file.</p></li>
+<li><p><code>MiniFilesFooter</code> - footer of regular windows.</p></li>
+<li><p><code>MiniFilesFooterFocused</code> - footer of the focused window.</p></li>
 <li><p><code>MiniFilesNormal</code> - basic foreground/background highlighting.</p></li>
 <li><p><code>MiniFilesTitle</code> - title of regular windows.</p></li>
-<li><p><code>MiniFilesTitleFocused</code> - title of focused window.</p></li>
+<li><p><code>MiniFilesTitleFocused</code> - title of the focused window.</p></li>
 </ul>
 <p>To change any highlight group, set it directly with <a href="https://neovim.io/doc/user/helptag.html?tag=nvim_set_hl()">nvim_set_hl()</a>.</p>
 </section>
@@ -609,6 +611,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><p>Each window displays entries of a single directory in a modifiable scratch buffer.</p></li>
 <li><p>Windows are organized left to right: for any particular window the left neighbor is its parent directory and right neighbor - its child.</p></li>
+<li><p>Window titles show path (the most left one) or basename. Window footers show entry size info: number of child directories and files for directories, disk size for file previews.</p></li>
 </ul></li>
 <li><p>Explorer windows are the viewport to some part of current branch, meaning that their opening/closing does not affect the branch. This matters, for example, if there are more elements in the branch than can be shown windows.</p></li>
 <li><p>Every buffer line represents separate file system entry following certain format (not visible for users by default; set <a href="https://neovim.io/doc/user/helptag.html?tag='conceallevel'">‘conceallevel’</a> to 0 to see it)</p></li>
@@ -817,7 +820,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">vim</span><span class="op">.</span><span class="va">api</span><span class="op">.</span>nvim_win_set_config<span class="op">(</span><span class="va">win_id</span><span class="op">,</span> <span class="va">config</span><span class="op">)</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span><span class="op">,</span></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">})</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>However, some parts (like window title and height) of window config are later updated internally. Use <code>MiniFilesWindowUpdate</code> event for them:</p>
+<p>However, some parts (like window title, footer, and height) of window config are later updated internally. Use <code>MiniFilesWindowUpdate</code> event for them:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode lua code-with-copy"><code class="sourceCode lua"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">vim</span><span class="op">.</span><span class="va">api</span><span class="op">.</span>nvim_create_autocmd<span class="op">(</span><span class="st">'User'</span><span class="op">,</span> <span class="op">{</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">pattern</span> <span class="op">=</span> <span class="st">'MiniFilesWindowUpdate'</span><span class="op">,</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">callback</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">args</span><span class="op">)</span></span>
@@ -831,9 +834,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">config</span><span class="op">.</span><span class="va">title</span><span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="va">config</span><span class="op">.</span><span class="va">title</span><span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">1</span><span class="op">]:</span><span class="fu">gsub</span><span class="op">(</span><span class="st">'^ '</span><span class="op">,</span> <span class="st">''</span><span class="op">)</span></span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">config</span><span class="op">.</span><span class="va">title</span><span class="op">[</span><span class="va">n</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="va">config</span><span class="op">.</span><span class="va">title</span><span class="op">[</span><span class="va">n</span><span class="op">][</span><span class="dv">1</span><span class="op">]:</span><span class="fu">gsub</span><span class="op">(</span><span class="st">' $'</span><span class="op">,</span> <span class="st">''</span><span class="op">)</span></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="va">vim</span><span class="op">.</span><span class="va">api</span><span class="op">.</span>nvim_win_set_config<span class="op">(</span><span class="va">args</span><span class="op">.</span><span class="va">data</span><span class="op">.</span><span class="va">win_id</span><span class="op">,</span> <span class="va">config</span><span class="op">)</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span><span class="op">,</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="op">})</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- Ensure no footer</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="va">config</span><span class="op">.</span><span class="va">footer</span> <span class="op">=</span> <span class="st">''</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="va">vim</span><span class="op">.</span><span class="va">api</span><span class="op">.</span>nvim_win_set_config<span class="op">(</span><span class="va">args</span><span class="op">.</span><span class="va">data</span><span class="op">.</span><span class="va">win_id</span><span class="op">,</span> <span class="va">config</span><span class="op">)</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span><span class="op">,</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="op">})</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="minifiles-examples-customizeicons" class="level4">
 <h4 class="anchored" data-anchor-id="minifiles-examples-customizeicons">Customize icons</h4>
@@ -841,7 +847,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode lua code-with-copy"><code class="sourceCode lua"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">local</span> <span class="va">my_prefix</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">fs_entry</span><span class="op">)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="va">fs_entry</span><span class="op">.</span><span class="va">fs_type</span> <span class="op">==</span> <span class="st">'directory'</span> <span class="cf">then</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- </span><span class="al">NOTE</span><span class="co">: it is usually a good idea to use icon followed by space</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">' '</span><span class="op">,</span> <span class="st">'MiniFilesDirectory'</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'󰝰 '</span><span class="op">,</span> <span class="st">'MiniFilesDirectory'</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="va">MiniFiles</span><span class="op">.</span>default_prefix<span class="op">(</span><span class="va">fs_entry</span><span class="op">)</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
