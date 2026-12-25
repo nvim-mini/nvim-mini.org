@@ -10,6 +10,22 @@ There are following change types:
 
 # Version 0.20.0-dev {#v0.20.0}
 
+## mini.files {#v0.20.0-mini.files}
+
+### Refine {#v0.20.0-mini.files-refine}
+
+- Change default directory and file icons to be aligned with default values of 'mini.icons' `directory` and `file` categories.
+
+### Expand {#v0.20.0-mini.files-expand}
+
+- Show current path size info in window footers: number of child directories and files for directories, disk size for file previews.
+
+## mini.icons {#v0.20.0-mini.icons}
+
+### Refine {#v0.20.0-mini.icons-refine}
+
+- Change default icons for `extension` and `file` categories to make default icons not repeat.
+
 
 # Version 0.19.0 (2026-12-17) {#v0.19.0}
 

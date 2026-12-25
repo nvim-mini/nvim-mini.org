@@ -141,11 +141,15 @@ more details.
 
 - `MiniFilesFile` - text representing file.
 
+- `MiniFilesFooter` - footer of regular windows.
+
+- `MiniFilesFooterFocused` - footer of the focused window.
+
 - `MiniFilesNormal` - basic foreground/background highlighting.
 
 - `MiniFilesTitle` - title of regular windows.
 
-- `MiniFilesTitleFocused` - title of focused window.
+- `MiniFilesTitleFocused` - title of the focused window.
 
 To change any highlight group, set it directly with [nvim\_set\_hl()](https://neovim.io/doc/user/helptag.html?tag=nvim_set_hl\(\)).
 
@@ -177,6 +181,11 @@ principles:
 
     - Windows are organized left to right: for any particular window the left
       neighbor is its parent directory and right neighbor - its child.
+
+
+    - Window titles show path (the most left one) or basename. Window footers
+      show entry size info: number of child directories and files for
+      directories, disk size for file previews.
 
 
 - Explorer windows are the viewport to some part of current branch, meaning
@@ -556,8 +565,8 @@ autocommand is the suggested approach:
   })
   ```
 
-However, some parts (like window title and height) of window config are later
-updated internally. Use `MiniFilesWindowUpdate` event for them:
+However, some parts (like window title, footer, and height) of window config
+are later updated internally. Use `MiniFilesWindowUpdate` event for them:
 
   ```lua
   vim.api.nvim_create_autocmd('User', {
@@ -573,6 +582,9 @@ updated internally. Use `MiniFilesWindowUpdate` event for them:
       config.title[1][1] = config.title[1][1]:gsub('^ ', '')
       config.title[n][1] = config.title[n][1]:gsub(' $', '')
 
+      -- Ensure no footer
+      config.footer = ''
+
       vim.api.nvim_win_set_config(args.data.win_id, config)
     end,
   })
@@ -587,7 +599,7 @@ Use different directory icon (if you don't use [mini.icons](mini-icons.qmd#mini.
   local my_prefix = function(fs_entry)
     if fs_entry.fs_type == 'directory' then
       -- NOTE: it is usually a good idea to use icon followed by space
-      return ' ', 'MiniFilesDirectory'
+      return '󰝰 ', 'MiniFilesDirectory'
     end
     return MiniFiles.default_prefix(fs_entry)
   end

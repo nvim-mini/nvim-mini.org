@@ -28,6 +28,8 @@ If you want to help this project grow but don't know where to start, check out [
 
 ![](/assets/demo/demo-files.mp4)
 
+**Note**: This demo uses a setup from [MiniMax](https://nvim-mini.org/MiniMax).
+
 ## Features
 
 - Navigate file system using column view (Miller columns) to display nested directories. See [`:h MiniFiles-navigation`](../doc/mini-files.qmd#minifiles-navigation) for overview.
