@@ -42,8 +42,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-506eb1a9281648368b1828d476cc8227.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-21710b4fe67c94f9189d5134aeef0b16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5bf0504adfab003f57c23d207a84b995.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4a66b5081d1dc5a80751fa7f5cee624e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ff0d3edfad59fd1cc28d5a3ae431750a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,13 +76,13 @@ ul.task-list li input[type="checkbox"] {
 
 <meta property="og:title" content="MINI">
 <meta property="og:description" content="Modular Independent Neovim Improvements">
-<meta property="og:image" content="https://nvim-mini.org/assets/logo-3/logo-mini_xmas_social.png">
+<meta property="og:image" content="https://nvim-mini.org/assets/logo-3/logo-mini_social.png">
 <meta property="og:site_name" content="MINI">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="MINI">
 <meta name="twitter:description" content="Modular Independent Neovim Improvements">
-<meta name="twitter:image" content="https://nvim-mini.org/assets/logo-3/logo-mini_xmas_social.png">
+<meta name="twitter:image" content="https://nvim-mini.org/assets/logo-3/logo-mini_social.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
@@ -460,9 +460,13 @@ Details:
 <ul>
 <li><p>If new functionality relies on an external dependency (<code>git</code> CLI tool, LSP server, etc.), use mocking (writing Lua code which emulates dependency usage as close as reasonably possible). For examples, take a look at tests for ‘mini.pick’, ‘mini.completion’, and ‘mini.statusline’.</p></li>
 <li><p>There is a certain number of tests that are flaky (i.e.&nbsp;will sometimes report an error due to other reasons than actual functionality being broke). It is usually the ones which test time related functionality (i.e.&nbsp;that certain action was done after specific amount of delay).</p>
-<p>A commonly used way to know if the test is flaky is that it fails on non-nightly Neovim version yet there were no changes to its tested module after it had passed in the past. For example, some ‘mini.animate’ test is shown to break but there were no changes to it since test passed in CI couple of days before.</p>
-<p>This issue is addressed by having test cases being executed several times in case of failure (with more retries in slow context). See <a href="../mini.nvim/TESTING.html#Retry">“Retry” section in ‘TESTING.md’</a>.</p>
-<p>In case there is some test breaking which reasonably should not, rerun that test (or the whole file) at least several times.</p></li>
+<p>A commonly used way to know if the test is flaky is that it fails on non-nightly Neovim version yet there were no changes to its tested module after it had passed in the past. For example, some ‘mini.animate’ test are known to break but there were no changes to it since test passed in CI couple of days prior.</p>
+<p>This issue is addressed by having test cases being executed several times in case of failure (with more retries in slow context; can be precisely controlled by <code>NVIM_COEF_RETRY</code> environment variable, see <a href="tests/helpers.lua">tests/helpers.lua</a> for its exact meaning). See <a href="../mini.nvim/TESTING.html#Retry">“Retry” section in ‘TESTING.md’</a>.</p>
+<p>In case there is some test breaking which reasonably should not:</p>
+<ul>
+<li>Rerun that test (or the whole file) at least several times to make sure that it is not a genuine fail.</li>
+<li>Set <code>NVIM_SLOW</code> environment variable to <code>true</code> before running tests (preferably from the command line). This will signal test runner to timing constraints and increase number of retries. Will result in slower test execution. For a more precise control over timing relaxation, use <code>NVIM_COEF_TIME</code> (see <a href="tests/helpers.lua">tests/helpers.lua</a> for its exact meaning).</li>
+</ul></li>
 <li><p>Advice for writing more robust tests:</p>
 <ul>
 <li>To test asynchronous or slow execution, use common <code>sleep()</code> test helper. For a more robust testing code, <strong>never</strong> directly use numbers to compute sleep time. Use precomputed time delay constants, which should always take into account different testing OSs (like be bigger on Windows, etc.). If module testing requires its extensive use and tests can not be made robust enough (examples are ‘mini.animate’, ‘mini.jump’, etc.), consider using it with argument that skips entire test case if <code>sleep()</code> is called in slow context.</li>
